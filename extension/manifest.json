@@ -1,0 +1,51 @@
+{
+    "manifest_version": 3,
+    "name": "okoPlayer",
+    "version": "0.6.0",
+    "description": "A clear, quiet interface for YouTube Music, with Discord status.",
+    "minimum_chrome_version": "120",
+    "permissions": [
+        "nativeMessaging",
+        "storage",
+        "browsingData"
+    ],
+    "host_permissions": [
+        "https://lrclib.net/*",
+        "https://music.youtube.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "options_ui": {
+        "page": "options.html",
+        "open_in_tab": true
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://music.youtube.com/*"
+            ],
+            "css": [
+                "style.css"
+            ],
+            "js": [
+                "content.js",
+                "nowplaying.js",
+                "lyrics.js",
+                "home.js",
+                "tools.js"
+            ],
+            "run_at": "document_end"
+        },
+        {
+            "matches": [
+                "https://music.youtube.com/*"
+            ],
+            "js": [
+                "page.js"
+            ],
+            "run_at": "document_end",
+            "world": "MAIN"
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Opens okoPlayer: YouTube Music in its own Chrome, with its own login, so that the
+# system sees it as a separate player.
+profile="${XDG_DATA_HOME:-$HOME/.local/share}/okoplayer/profile"
+mkdir -p "$profile"
+# The profile holds your Google login: only you may read it
+chmod 700 "$profile"
+
+# Keep it small: no extra Chrome components, at most 50 MB of cache, and no built-in AI
+# models (47 MB; they are asked for at an address where there is nothing)
+# Runs on its own: the terminal stays free, and closing it does not stop the music
+exec setsid -f google-chrome-stable --user-data-dir="$profile" \
+    --no-first-run --no-default-browser-check \
+    --disable-component-update --disk-cache-size=52428800 \
+    --optimization-guide-service-get-models-url=https://localhost:1/ \
+    --app=https://music.youtube.com/ >/dev/null 2>&1 </dev/null

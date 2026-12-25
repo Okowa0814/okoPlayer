@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <title>okoPlayer 設定</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <main>
+        <h1>Discord 狀態</h1>
+        <p>讓朋友在你的 Discord 個人檔案看到正在聽的歌。</p>
+
+        <label class="row">
+            <span>顯示正在聽的歌</span>
+            <input type="checkbox" id="enabled" role="switch">
+        </label>
+
+        <label class="field" for="client-id">Application ID</label>
+        <input type="text" id="client-id" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="17 到 20 位數字">
+        <p id="state" role="status"></p>
+
+        <h2>取得 Application ID</h2>
+        <ol>
+            <li>開啟 <a href="https://discord.com/developers/applications" target="_blank" rel="noreferrer">Discord 開發者頁面</a>並登入。</li>
+            <li>按 New Application，名稱填 <strong>okoPlayer</strong>。這個名稱會顯示在你的狀態上。</li>
+            <li>複製 General Information 裡的 Application ID，貼到上面的欄位。</li>
+        </ol>
+        <p class="note">Application ID 是公開資訊，不是密碼。不要貼 Client Secret 或 Bot Token，這裡用不到。</p>
+    </main>
+    <script src="options.js"></script>
+</body>
+</html>

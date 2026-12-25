@@ -1,0 +1,7 @@
+# Built by pack.sh
+dist/
+
+# Signing keys must never be uploaded
+*.pem
+
+__pycache__/
