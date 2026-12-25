@@ -1,5 +1,6 @@
 // Decides which lyrics belong to a song. Wrong lyrics are worse than none, so title,
-// artist and length must all fit. Used by background.js; tested by tests/test_match.js.
+// artist and length must all fit. Used by background.js, after singers.js; tested by
+// tests/test_match.js.
 "use strict";
 
 globalThis.okoMatch = (() => {
@@ -19,7 +20,22 @@ globalThis.okoMatch = (() => {
         return [...new Set(tidy.length > 0 ? tidy : [title.trim()])];
     }
 
-    const artists = text => text.split(SPLIT).map(plain).filter(name => name.length > 1);
+    // "Sakura Miko" is also written "Miko Sakura"
+    function spellings(name) {
+        const words = name.trim().split(/\s+/);
+        const turned = words.length === 2 && /^[\p{Script=Latin}'’+-]+ [\p{Script=Latin}'’+-]+$/u.test(words.join(" "));
+        return [plain(name), ...(turned ? [plain(words[1] + words[0])] : [])];
+    }
+
+    const singers = okoSingers.map(row => ({ row, plains: row.flatMap(spellings) }));
+
+    // The rows of singers.js that a name belongs to; "Miko Ch. さくらみこ" counts too
+    const known = name => singers.filter(singer => spellings(name).some(one => singer.plains.some(other => one.includes(other))));
+
+    // Every way to write the artists in a text
+    const artists = text => [...new Set(text.split(SPLIT)
+        .flatMap(name => [...spellings(name), ...known(name).flatMap(singer => singer.plains)])
+        .filter(name => name.length > 1))];
 
     // Which take it is: these have other words or timing than the plain song
     const take = title => ["remix", "live", "acoustic", "instrumental", "karaoke", "inst", "cover"]
@@ -34,8 +50,8 @@ globalThis.okoMatch = (() => {
     }
 
     function sameTitle(song, found) {
-        const known = new Set(artists(song.artist));
-        const wanted = names(song.title).map(plain).filter(name => !known.has(name));
+        const singer = new Set(artists(song.artist));
+        const wanted = names(song.title).map(plain).filter(name => !singer.has(name));
         const given = names(found.trackName).map(plain);
         return wanted.some(name => given.includes(name));
     }
@@ -51,11 +67,17 @@ globalThis.okoMatch = (() => {
 
     // What to search for: the title without the artist in it
     function searchTitle(song) {
-        const known = new Set(artists(song.artist));
-        return names(song.title).filter(name => !known.has(plain(name))).sort((a, b) => a.length - b.length)[0] ?? song.title;
+        const singer = new Set(artists(song.artist));
+        return names(song.title).filter(name => !singer.has(plain(name))).sort((a, b) => a.length - b.length)[0] ?? song.title;
     }
 
     const searchArtist = song => song.artist.split(SPLIT)[0] || song.artist;
 
-    return { choose, searchTitle, searchArtist };
+    // The same singer's other names, to search for as well
+    function otherNames(song) {
+        const name = searchArtist(song);
+        return [...new Set(known(name).flatMap(singer => singer.row))].filter(other => !plain(name).includes(plain(other))).slice(0, 2);
+    }
+
+    return { choose, searchTitle, searchArtist, otherNames };
 })();

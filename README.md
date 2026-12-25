@@ -68,6 +68,7 @@ The status clears automatically when you pause, when an ad plays, or when you cl
 | `extension/home.js` | Home page: large heading, with large covers for the first row of recommendations |
 | `extension/lyrics.js` | Lyrics that light up line by line in time with the song |
 | `extension/match.js` | Decides whether lyrics belong to the same song. Test: `node tests/test_match.js` |
+| `extension/singers.js` | 同一位歌手的日文名和英文名，找不到歌詞時可以在這裡加 |
 | `extension/tools.js` | Buttons for clearing temporary files and managing the extension |
 | `extension/page.js` | Asks the YouTube Music player for the current time and length |
 | `extension/background.js` | Passes the song to the Discord helper |

@@ -1,6 +1,7 @@
 // Run with: node tests/test_match.js
+require("../extension/singers.js");
 require("../extension/match.js");
-const { choose, searchTitle } = globalThis.okoMatch;
+const { choose, searchTitle, otherNames } = globalThis.okoMatch;
 const assert = require("node:assert");
 
 const entry = (trackName, artistName, duration) => ({ trackName, artistName, duration, syncedLyrics: "[00:01.00] x" });
@@ -20,4 +21,14 @@ assert.equal(pick(song("Hello", "Adele", 295), entry("Hello (Live)", "Adele", 29
 assert.equal(pick(song("Hello", "Adele", 295), entry("Hello Again", "Adele", 295)), null, "a longer title");
 assert.equal(searchTitle(song("YOASOBI「アイドル」 Official Music Video", "YOASOBI", 225)), "アイドル");
 assert.equal(searchTitle(song("さくらみこ - サクラカゼ", "さくらみこ", 234)), "サクラカゼ");
+
+// One singer, several names
+for (const [mine, theirs] of [["さくらみこ", "Sakura Miko"], ["Sakura Miko", "さくらみこ"], ["SakuraMiko", "さくらみこ"], ["さくらみこ", "Miko Sakura"],
+    ["Miko Ch. さくらみこ", "Sakura Miko"], ["Hoshimachi Suisei", "星街すいせい"], ["Taylor Swift", "Swift Taylor"], ["さくらみこ", "Sakura Miko × Usada Pekora"]])
+    assert.equal(pick(song("サクラカゼ", mine, 234), entry("サクラカゼ", theirs, 234)), "サクラカゼ", `${mine} is ${theirs}`);
+assert.equal(pick(song("サクラカゼ", "さくらみこ", 234), entry("サクラカゼ", "Hoshimachi Suisei", 234)), null, "another singer");
+assert.equal(pick(song("サクラカゼ", "Sakura Miko", 234), entry("another song", "さくらみこ", 234)), null, "her other song");
+assert.equal(searchTitle(song("サクラカゼ / Sakura Miko", "さくらみこ", 234)), "サクラカゼ");
+assert.deepEqual(otherNames(song("サクラカゼ", "Sakura Miko", 234)), ["さくらみこ"]);
+assert.deepEqual(otherNames(song("Hello", "Adele", 295)), []);
 console.log("match: all checks passed");

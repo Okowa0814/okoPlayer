@@ -1,7 +1,7 @@
 // Passes the current track from the page to the Discord helper (host/okoplayer_host.py)
 "use strict";
 
-importScripts("match.js");
+importScripts("singers.js", "match.js");
 
 const HOST = "com.okowa.okoplayer";
 const pages = new Set();
@@ -110,7 +110,12 @@ async function askLyrics(path, query) {
         credentials: "omit",
         signal: AbortSignal.timeout(path === "get" ? 5000 : 10000)
     });
-    return answer.ok ? answer.json() : null;
+    if (answer.status === 404)
+        return null;
+    // Too busy, or asked too often: not the same as having no lyrics
+    if (!answer.ok)
+        throw new Error(`LRCLIB: ${answer.status}`);
+    return answer.json();
 }
 
 // The text, "" when there is none for this song, or null when LRCLIB did not answer
@@ -128,7 +133,8 @@ async function findLyrics(song) {
         const artist = okoMatch.searchArtist(song);
         const lists = await Promise.all([
             ask("search", { track_name: title, artist_name: artist }),
-            ask("search", { q: `${title} ${artist}` })
+            ask("search", { q: `${title} ${artist}` }),
+            ...okoMatch.otherNames(song).map(name => ask("search", { q: `${title} ${name}` }))
         ]);
         best = okoMatch.choose(song, lists.flatMap(list => list ?? []));
     }
