@@ -73,6 +73,7 @@ Application ID 是公開資訊。這裡用不到 Bot Token 或 Client Secret，�
 | `extension/background.js` | 把歌曲交給 Discord 轉接程式 |
 | `extension/options.*` | Discord 設定頁 |
 | `host/okoplayer_host.py` | 和本機的 Discord 溝通 |
+| `assets/okoplayer.svg` | 圖示，`extension/icons` 和 `assets/discord.png` 由它產生 |
 | `okoplayer` | 啟動程式 |
 | `pack.sh` | 把 `extension` 打包成 `dist/okoplayer.crx` |
 | `install.sh` | 安裝，`--remove` 移除 |
