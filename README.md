@@ -1,86 +1,86 @@
 # okoPlayer
 
-YouTube Music 的獨立播放器視窗，換上簡潔的介面，並能在 Discord 顯示正在聽的歌。
+A standalone player window for YouTube Music, with a clean interface and the option to show what you're listening to on Discord.
 
-播放、登入和媒體庫都由官方網頁處理。okoPlayer 不會下載音樂，也不會讀取你的密碼或 Cookie。
+Playback, sign-in and your library are all handled by the official web page. okoPlayer does not download music, and it does not read your password or cookies.
 
-## 需要
+## Requirements
 
-- Linux 和 Google Chrome 120 以上
-- `openssl`（打包時簽章）、Python 3（Discord 狀態）
+- Linux and Google Chrome 120 or later
+- `openssl` (signs the package) and Python 3 (Discord status)
 
-目前只在 Arch Linux 上用過。
+It has only been used on Arch Linux so far.
 
-## 安裝
+## Install
 
-1. 執行 `./install.sh`。它會打包擴充功能，並把 okoPlayer 加進應用程式選單。
-2. 開啟 okoPlayer，按 `Ctrl+N` 開新視窗，前往 `chrome://extensions`，開啟右上角的「開發人員模式」。
-3. 把 `dist/okoplayer.crx` 從檔案管理員拖進那個頁面，按「新增擴充功能」。
-4. 關閉該視窗，回到 okoPlayer 登入 Google 帳號。
+1. Run `./install.sh`. It packs the extension and adds okoPlayer to your application menu.
+2. Open okoPlayer, press `Ctrl+N` for a new window, go to `chrome://extensions`, and turn on "Developer mode" in the top right.
+3. Drag `dist/okoplayer.crx` from your file manager onto that page and click "Add extension".
+4. Close that window, return to okoPlayer and sign in to your Google account.
 
-之後按右上角的拼圖圖示，就能開啟擴充功能頁。
+After that, the puzzle icon in the top right opens the extensions page.
 
-## 更新
+## Update
 
-1. 提高 `extension/manifest.json` 裡的 `version`，再執行 `./pack.sh`。
-2. 按 okoPlayer 右上角的拼圖圖示，把新的 `dist/okoplayer.crx` 拖進去。播放器會自己重新整理。
+1. Raise `version` in `extension/manifest.json`, then run `./pack.sh`.
+2. Click the puzzle icon in the top right of okoPlayer and drag the new `dist/okoplayer.crx` onto the page. The player reloads by itself.
 
-打包用的私鑰在 `~/.local/share/okoplayer/signing-key.pem`。不要分享或上傳它；弄丟的話擴充功能會換 ID，要重新執行 `./install.sh`，並移除舊的擴充功能。
+The private key used for packing is at `~/.local/share/okoplayer/signing-key.pem`. Do not share or upload it. If you lose it, the extension gets a new ID, so you will need to run `./install.sh` again and remove the old extension.
 
-開發時也可以用「載入未封裝項目」直接載入 `extension` 資料夾，但 ID 不同，Discord 狀態不會動作。不要和打包版同時啟用。
+For development, you can also load the `extension` folder directly with "Load unpacked", but the ID will be different and Discord status will not work. Do not enable it at the same time as the packed version.
 
-## 設定檔
+## Profile
 
-okoPlayer 使用自己的 Chrome 設定檔（`~/.local/share/okoplayer`），所以系統會把它當成獨立的播放器，不會被其他 Chrome 分頁蓋掉。登入資料也存在那裡。
+okoPlayer uses its own Chrome profile (`~/.local/share/okoplayer`), so the system treats it as a separate player and other Chrome tabs do not take its place. Your sign-in data is stored there too.
 
-移除：`./install.sh --remove`。
+To remove it: `./install.sh --remove`.
 
-## 歌詞
+## Lyrics
 
-逐句歌詞的時間來自 [LRCLIB](https://lrclib.net)。打開播放頁的歌詞時，會把歌名、歌手、專輯和歌曲長度傳給它，不會傳送帳號資料。
-找不到同一個版本的歌詞時，會顯示 YouTube Music 原本的歌詞；兩邊都沒有時，側邊會關閉，封面或影片置中。
-側邊預設關閉，用右上角的「歌詞」和「待播清單」開關。點一句歌詞可以跳到那個時間。
+The timing for line-by-line lyrics comes from [LRCLIB](https://lrclib.net). When you open lyrics on the player page, the song title, artist, album and length are sent to it. No account data is sent.
+If no lyrics are found for the same version of the song, the original YouTube Music lyrics are shown. If neither has any, the side panel closes and the cover or video is centered.
+The side panel is closed by default. Use "Lyrics" and "Up next" in the top right to open or close it. Click a line to jump to that point in the song.
 
-## 清除暫存檔
+## Clear temporary files
 
-按右上角的垃圾桶圖示，會清除這個 Chrome 設定檔的快取。登入和設定會保留。
+The trash icon in the top right clears the cache of this Chrome profile. Your sign-in and settings are kept.
 
-## Discord 狀態
+## Discord status
 
-每個人使用自己的 Application ID：
+Each person uses their own Application ID:
 
-1. 在 [Discord 開發者頁面](https://discord.com/developers/applications)按 New Application，名稱填 okoPlayer。這個名稱會顯示在你的狀態上。
-2. 複製 General Information 裡的 Application ID。
-3. 按 okoPlayer 右上角的 Discord 圖示，貼到設定頁。會自動儲存。
+1. On the [Discord developer page](https://discord.com/developers/applications), click New Application and name it okoPlayer. This name appears in your status.
+2. Copy the Application ID from General Information.
+3. Click the Discord icon in the top right of okoPlayer and paste the ID into the settings page. It saves automatically.
 
-之後按同一個圖示就能開關，**按右鍵**可以再開設定頁換 ID。
-Application ID 是公開資訊。這裡用不到 Bot Token 或 Client Secret，不要貼上來。
+After that, the same icon turns the status on and off. **Right-click** it to open the settings page again and change the ID.
+The Application ID is public information. A Bot Token or Client Secret is not needed here, so do not paste one in.
 
-暫停、播放廣告或關閉 okoPlayer 時，狀態會自動清除。
+The status clears automatically when you pause, when an ad plays, or when you close okoPlayer.
 
-## 檔案
+## Files
 
-| 路徑 | 用途 |
+| Path | Purpose |
 |---|---|
-| `extension/style.css` | 介面外觀 |
-| `extension/content.js` | 封面光線，並讀取目前播放的歌曲 |
-| `extension/nowplaying.js` | 播放頁：控制區、封面／影片切換、歌詞或待播清單 |
-| `extension/home.js` | 首頁：大標題，第一排推薦用大封面 |
-| `extension/lyrics.js` | 跟著歌曲時間逐句亮起的歌詞 |
-| `extension/match.js` | 判斷歌詞是不是同一首歌，測試：`node tests/test_match.js` |
-| `extension/tools.js` | 清除暫存檔和管理擴充功能的按鈕 |
-| `extension/page.js` | 向 YouTube Music 的播放器問目前的時間和長度 |
-| `extension/background.js` | 把歌曲交給 Discord 轉接程式 |
-| `extension/options.*` | Discord 設定頁 |
-| `host/okoplayer_host.py` | 和本機的 Discord 溝通 |
-| `assets/okoplayer.svg` | 圖示，`extension/icons` 和 `assets/discord.png` 由它產生 |
-| `okoplayer` | 啟動程式 |
-| `pack.sh` | 把 `extension` 打包成 `dist/okoplayer.crx` |
-| `install.sh` | 安裝，`--remove` 移除 |
-| `tests/test_host.py` | 轉接程式的測試：`python3 tests/test_host.py` |
+| `extension/style.css` | Look of the interface |
+| `extension/content.js` | Glow around the cover; also reads the current song |
+| `extension/nowplaying.js` | Player page: controls, cover/video switch, lyrics or queue |
+| `extension/home.js` | Home page: large heading, with large covers for the first row of recommendations |
+| `extension/lyrics.js` | Lyrics that light up line by line in time with the song |
+| `extension/match.js` | Decides whether lyrics belong to the same song. Test: `node tests/test_match.js` |
+| `extension/tools.js` | Buttons for clearing temporary files and managing the extension |
+| `extension/page.js` | Asks the YouTube Music player for the current time and length |
+| `extension/background.js` | Passes the song to the Discord helper |
+| `extension/options.*` | Discord settings page |
+| `host/okoplayer_host.py` | Talks to Discord on this computer |
+| `assets/okoplayer.svg` | Icon; `extension/icons` and `assets/discord.png` are generated from it |
+| `okoplayer` | Launcher |
+| `pack.sh` | Packs `extension` into `dist/okoplayer.crx` |
+| `install.sh` | Installs okoPlayer; `--remove` removes it |
+| `tests/test_host.py` | Tests for the helper: `python3 tests/test_host.py` |
 
-YouTube Music 改版後介面可能會跑掉，通常只需要調整 `style.css` 裡的元件名稱。
+The interface may break when YouTube Music changes its design. Usually only the component names in `style.css` need adjusting.
 
-## 聲明
+## Disclaimer
 
-這是個人專案，和 YouTube、Google、Apple、Discord 都沒有關係。
+This is a personal project and is not affiliated with YouTube, Google, Apple or Discord.
